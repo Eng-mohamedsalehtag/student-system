@@ -1,5 +1,5 @@
 export interface StudentType {
-  id: number;
+  _id: string;
   name: string;
   email: string;
   age: number;

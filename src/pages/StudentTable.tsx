@@ -69,8 +69,8 @@ function StudentTable() {
 
           <TableBody>
             {filteredStudents.map((student) => (
-              <TableRow key={student.id}>
-                <TableCell>{student.id}</TableCell>
+              <TableRow key={student._id}>
+                <TableCell>{student._id.slice(-6)}</TableCell>
 
                 <TableCell>{student.name}</TableCell>
 
@@ -90,14 +90,14 @@ function StudentTable() {
                     <Button
                       variant="contained"
                       size="small"
-                      onClick={() => navigate(`/students/${student.id}`)}
+                      onClick={() => navigate(`/students/${student._id}`)}
                     >
                       View
                     </Button>
                     <Button
                       variant="outlined"
                       size="small"
-                      onClick={() => navigate(`/students/edit/${student.id}`)}
+                      onClick={() => navigate(`/students/edit/${student._id}`)}
                     >
                       Edit
                     </Button>
@@ -106,7 +106,7 @@ function StudentTable() {
                       variant="outlined"
                       color="error"
                       size="small"
-                      onClick={() => deleteStudent(student.id)}
+                      onClick={() => deleteStudent(student._id)}
                     >
                       Delete
                     </Button>

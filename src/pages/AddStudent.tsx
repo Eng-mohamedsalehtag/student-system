@@ -11,10 +11,10 @@ export default function AddStudent() {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<StudentType>();
+  } = useForm<Omit<StudentType, "_id">>();
 
-  function onSubmit(data: StudentType) {
-    addStudent(data);
+  async function onSubmit(data: Omit<StudentType, "_id">) {
+    await addStudent(data);
     navigate("/students");
   }
 

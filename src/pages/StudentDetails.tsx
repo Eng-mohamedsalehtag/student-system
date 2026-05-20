@@ -4,7 +4,7 @@ import { useStudents } from "../context/StudentContext";
 export default function StudentDetails() {
   const { id } = useParams();
   const { students } = useStudents();
-  const student = students.find((student) => student.id === parseInt(id));
+  const student = students.find((student) => student._id === (id as string));
   return (
     <Box>
       <Typography variant="h4" component="h2" sx={{ mb: 2 }}>
